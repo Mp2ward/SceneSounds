@@ -283,8 +283,8 @@
 
   /* "See more": a round button in the bottom right corner (as "Book demo" on digitaltrainingcentre.com).
      Hidden while sounds are playing, so it never covers the Now playing bar. */
-  .fab-see { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 250; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 14px/1.15 var(--font); text-align: center; text-decoration: none; box-shadow: 0 0 0 2px #fff, 0 10px 26px rgba(13,27,76,.35); transition: transform .2s ease, box-shadow .2s ease; }
-  .fab-see:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px #fff, 0 14px 32px rgba(13,27,76,.42); }
+  .fab-see { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 250; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 14px/1.15 var(--font); text-align: center; text-decoration: none; box-shadow: 0 10px 26px rgba(13,27,76,.35); transition: transform .2s ease, box-shadow .2s ease; }
+  .fab-see:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(13,27,76,.42); }
   .fab-see:focus-visible { outline: 3px solid #9fb3ff; outline-offset: 3px; border-radius: 50%; }
   body.mixing .fab-see { display: none; }
   @media (min-width: 900px) { .fab-see { right: calc(28px + env(safe-area-inset-right, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); width: 88px; height: 88px; font-size: 15px; } }
