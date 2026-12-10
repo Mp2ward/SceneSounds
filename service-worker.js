@@ -1,5 +1,5 @@
 // Bump this name whenever the app's files change, so returning users get the new ones.
-const CACHE_NAME = 'scenesounds-dtc-v5';
+const CACHE_NAME = 'scenesounds-dtc-v6';
 const BASE_URL = 'https://6a0b3f899caeeb832e0d9916--prismatic-stroopwafel-8c8443.netlify.app';
 
 const ASSETS = [
@@ -11,7 +11,7 @@ const ASSETS = [
   '/icon-512.png',
   '/apple-touch-icon.png',
   '/assets/monitor-embed.css?v=5',
-  '/assets/monitor-embed.js?v=5',
+  '/assets/monitor-embed.js?v=6',
   '/assets/laptop-patient-monitor-1000.webp'
 ];
 

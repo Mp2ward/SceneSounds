@@ -15,21 +15,13 @@
       '<div class="me-frame">' +
         (poster ? '<img class="me-poster" src="' + poster + '" width="1000" height="625" loading="lazy" alt="The training patient monitor with heart rate, oxygen saturation and an ECG trace">' : '') +
         '<button type="button" class="me-go">' + PLAY + '<span>Start the monitor</span></button>' +
-        '<span class="me-left" hidden></span>' +
         '<div class="me-end" hidden><p class="me-lock">' + LOCK + 'Preview ended</p><b>The live monitor is for licence holders</b>' +
           '<div class="me-acts"><a class="me-btn" href="' + SIM + '" target="_blank" rel="noopener">Find out more</a><a class="me-btn ghost" href="' + LIC + '" target="_blank" rel="noopener">Become a licence holder</a></div>' +
           '<button type="button" class="me-again">Watch again</button></div>' +
       '</div>' +
-      '<p class="me-hint">Turn your phone sideways for a bigger view. The preview runs for one minute.</p>';
-    var frame = box.querySelector('.me-frame'), go = box.querySelector('.me-go'), left = box.querySelector('.me-left'), end = box.querySelector('.me-end');
-    var ifr = null, tick = 0, stopAt = 0;
-
-    function show() {
-      var s = Math.max(0, Math.ceil((stopAt - Date.now()) / 1000));
-      left.textContent = 'Preview 0:' + String(Math.min(59, s)).padStart(2, '0');
-      if (s === 60) { left.textContent = 'Preview 1:00'; }
-      if (Date.now() >= stopAt) { finish(); }
-    }
+      '<p class="me-hint">Turn your phone sideways for a bigger view.</p>';
+    var frame = box.querySelector('.me-frame'), go = box.querySelector('.me-go'), end = box.querySelector('.me-end');
+    var ifr = null, tick = 0;    // the preview ends quietly after a minute: no countdown is shown
     function start() {
       end.hidden = true; go.hidden = true; frame.classList.add('live');
       if (ifr) { ifr.remove(); }
@@ -38,16 +30,14 @@
       ifr.setAttribute('allow', 'fullscreen; autoplay');
       ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       ifr.src = SRC;
-      frame.insertBefore(ifr, left);
-      stopAt = Date.now() + LEN * 1000;
-      left.hidden = false; show();
-      clearInterval(tick); tick = setInterval(show, 250);
+      frame.appendChild(ifr);
+      clearTimeout(tick); tick = setTimeout(finish, LEN * 1000);
     }
     function finish() {
-      clearInterval(tick);
+      clearTimeout(tick);
       if (ifr) { ifr.src = 'about:blank'; ifr.remove(); ifr = null; }
       frame.classList.remove('live');
-      left.hidden = true; end.hidden = false;
+      end.hidden = false;
     }
     go.addEventListener('click', start);
     box.querySelector('.me-again').addEventListener('click', start);
