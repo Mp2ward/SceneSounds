@@ -278,7 +278,16 @@
   .locked-card .lk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; }
   .locked-card > b { font-size: 17px; color: var(--navy); }
   .locked-card { gap: 10px; max-width: 760px; }
-  .locked-card .mpv { margin: 4px 0; }
+  .locked-card .mon-embed { margin: 4px 0; }
+  .me-hint { color: var(--muted); }
+
+  /* "See more": a round button in the bottom right corner (as "Book demo" on digitaltrainingcentre.com).
+     Hidden while sounds are playing, so it never covers the Now playing bar. */
+  .fab-see { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 250; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 14px/1.15 var(--font); text-align: center; text-decoration: none; box-shadow: 0 0 0 2px #fff, 0 10px 26px rgba(13,27,76,.35); transition: transform .2s ease, box-shadow .2s ease; }
+  .fab-see:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px #fff, 0 14px 32px rgba(13,27,76,.42); }
+  .fab-see:focus-visible { outline: 3px solid #9fb3ff; outline-offset: 3px; border-radius: 50%; }
+  body.mixing .fab-see { display: none; }
+  @media (min-width: 900px) { .fab-see { right: calc(28px + env(safe-area-inset-right, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); width: 88px; height: 88px; font-size: 15px; } }
   .lk-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
   .lk-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent); text-underline-offset: 3px; }
 
@@ -345,7 +354,7 @@
   .app-foot {
     max-width: 1240px; margin: 0 auto;
     border-top: 1px solid var(--line);
-    padding: 22px 16px 28px;
+    padding: 22px 16px 110px;
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px;
     font-size: 14px; color: var(--muted);
   }
@@ -369,8 +378,8 @@
   @media (max-width: 350px) { .status-bar { display: none; } }
   @media (prefers-reduced-motion: reduce) { .pulse-ring, .mixer-wave span { animation: none !important; } }
 </style>
-<link rel="stylesheet" href="/assets/monitor-preview.css?v=3">
-<script src="/assets/monitor-preview.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/monitor-embed.css?v=5">
+<script src="/assets/monitor-embed.js?v=5" defer></script>
 </head>
 <body>
 
@@ -476,8 +485,8 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="locked-card">
     <span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Licence holders only</span>
     <b>Simulated patient, patient monitor and NEWS2 scoring</b>
-    <span>Part of the Digital Training Centre Simulator, available with a licence. Watch the training monitor for 30 seconds:</span>
-    <div class="mpv" data-monitor-preview></div>
+    <span>Part of the Digital Training Centre Simulator, available with a licence. Try the real training monitor for one minute:</span>
+    <div class="mon-embed" data-monitor-embed data-poster="/assets/laptop-patient-monitor-1000.webp"></div>
     <span class="lk-links"><a href="https://digitaltrainingcentre.com/simulated-patient.html" target="_blank" rel="noopener">Find out more</a><a href="https://digitaltrainingcentre.com/licence.html#contact" target="_blank" rel="noopener">Become a licence holder</a></span>
   </div>
 </div>
@@ -1034,6 +1043,7 @@ function updateMixer() {
 
   // Adjust body padding
   document.body.style.paddingBottom = count > 0 ? '220px' : '40px';
+  document.body.classList.toggle('mixing', count > 0);
 }
 
 function createSoundBtn(sound) {
@@ -1587,6 +1597,8 @@ buildIconPicker();
 buildBuilderSoundList();
 renderCustomScenarios();
 </script>
+<a class="fab-see" href="https://digitaltrainingcentre.com/simulated-patient.html" target="_blank" rel="noopener">See<br>more</a>
+
 <footer class="app-foot">
   <span>SceneSounds · Digital Training Centre · Sector 3 Group Ltd</span>
   <nav aria-label="Links">

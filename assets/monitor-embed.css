@@ -1,0 +1,33 @@
+/* Patient monitor preview (see monitor-embed.js), styled like the monitor on digitaltrainingcentre.com. */
+.mon-embed{width:100%;font-family:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.mon-embed [hidden]{display:none!important}
+.me-frame{position:relative;width:100%;aspect-ratio:16/10;border:1px solid #2b3a75;border-radius:14px;overflow:hidden;background:#0a0d18;box-shadow:8px 12px 26px rgba(3,6,20,.35)}
+.me-poster{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.me-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0d18}
+.me-frame.live .me-poster{visibility:hidden}
+.me-frame.live::before{content:"Loading the monitor";position:absolute;inset:0;display:grid;place-items:center;color:#aab4d4;font-size:15px;font-weight:600}
+.me-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 14px;border:2px solid #fff;border-radius:6px;background:#fff;color:#0d1b4c;font:700 17px/1.2 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;box-shadow:8px 12px 26px rgba(3,6,20,.55)}
+.me-go svg{width:28px;height:28px;padding:6px 5px 6px 7px;border-radius:50%;background:#0d1b4c;fill:#fff;flex:none}
+.me-go:hover{background:#e9edf9}
+.me-left{position:absolute;z-index:2;right:8px;top:8px;padding:4px 10px;border-radius:999px;background:#2446b8;color:#fff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.4);pointer-events:none}
+.me-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;background:#0d1b4c;color:#fff}
+.me-end b{font-size:clamp(1rem,3.6vw,1.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff}
+.me-lock{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 12px;border-radius:999px;background:#fff;color:#0d1b4c!important;font-size:12px!important;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.me-lock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4}
+.me-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}
+.me-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid #fff;background:#fff;color:#0d1b4c;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.me-btn:hover{background:#e9edf9}
+.me-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.me-btn.ghost:hover{border-color:#fff;background:transparent}
+.me-again{min-height:40px;padding:0 10px;border:0;background:none;color:#dfe5f7;font:600 14.5px/1 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mon-embed button:focus-visible,.mon-embed a:focus-visible{outline:3px solid #9fb3ff;outline-offset:3px}
+.me-hint{margin:8px 0 0!important;font-size:14px!important;color:inherit;opacity:.8}
+@media(min-width:760px) and (orientation:landscape){.me-hint{display:none}}
+@media(max-width:480px){
+  .me-end{gap:6px;padding:8px}
+  .me-lock{padding:3px 10px;font-size:11px!important}
+  .me-end b{font-size:.98rem}
+  .me-btn{min-height:40px;padding:0 12px;font-size:14px}
+  .me-again{min-height:32px;font-size:13.5px}
+  .me-go{min-height:48px;font-size:16px}
+}
