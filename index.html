@@ -123,32 +123,32 @@
     border-bottom: 1px solid var(--line);
     box-shadow: 0 6px 12px -10px rgba(13,27,76,.25);
   }
-  .tabs {
-    display: flex; overflow-x: auto; gap: 2px;
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .filter-row {
     max-width: 1240px; margin: 0 auto;
-    padding: 0 16px;
-    border-bottom: 1px solid var(--line);
-    scrollbar-width: none;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px;
+    padding: 10px 16px;
   }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    min-height: 52px; padding: 0 14px;
-    font: 600 15.5px/1 var(--font);
-    color: #5e6577;
-    border: none; background: none; cursor: pointer;
-    border-bottom: 3px solid transparent; margin-bottom: -1px;
-    white-space: nowrap;
+  @media (min-width: 760px) { .filter-row { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); } }
+  .cat-box { position: relative; }
+  #catSelect {
+    width: 100%; min-height: 52px;
+    -webkit-appearance: none; appearance: none;
+    background: var(--navy); color: #fff;
+    border: 1.5px solid var(--navy); border-radius: 10px;
+    padding: 0 40px 0 14px;
+    font: 700 16.5px/1.2 var(--font);
+    cursor: pointer; text-overflow: ellipsis;
   }
-  .tab:hover { color: var(--navy); }
-  .tab.active { color: var(--navy); font-weight: 700; border-bottom-color: var(--accent); }
-  .tab .tab-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
-  .search-row { max-width: 1240px; margin: 0 auto; padding: 10px 16px; }
+  #catSelect:hover { background: #1a2c6b; }
+  #catSelect option { background: #fff; color: var(--text); font-weight: 600; }
+  .cat-chev { position: absolute; right: 12px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); fill: none; stroke: #fff; stroke-width: 2.6; pointer-events: none; }
   .search-box { position: relative; }
-  .search-box svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 2.2; pointer-events: none; }
+  .search-box svg { position: absolute; left: 13px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 2.2; pointer-events: none; }
   #searchInput {
-    width: 100%; min-height: 48px;
+    width: 100%; min-height: 52px;
     background: var(--ground); border: 1.5px solid var(--border); border-radius: 10px;
-    padding: 10px 14px 10px 42px;
+    padding: 10px 12px 10px 38px;
     font: 500 16px/1.2 var(--font); color: var(--text);
     outline: none; -webkit-appearance: none; appearance: none;
   }
@@ -167,28 +167,30 @@
   }
   .sound-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     margin-bottom: 28px;
   }
-  @media (min-width: 560px) { .sound-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (min-width: 800px) { .sound-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 520px) { .sound-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 700px) { .sound-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .sound-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   @media (min-width: 1080px) { .sound-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
   /* Sound tiles: white with a coloured top edge; navy when playing, so it reads across the room */
   .sound-btn {
     position: relative;
-    min-height: 132px;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
     background: #fff;
     border: 1.5px solid var(--border);
     border-radius: 14px;
-    padding: 16px 6px 12px;
+    padding: 10px 8px;
     cursor: pointer;
     text-align: center;
     font-family: var(--font);
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     overflow: hidden;
-    box-shadow: inset 0 4px 0 currentColor, var(--sh-flat);
+    box-shadow: var(--sh-flat);
     transition: background .15s, border-color .15s, transform .15s;
     -webkit-tap-highlight-color: transparent;
   }
@@ -200,12 +202,13 @@
     font-weight: 700; font-size: 14.5px; line-height: 1.2;
     color: var(--navy);
     overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   }
-  .btn-sub { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .btn-sub { font-size: 12.5px; color: var(--muted); line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .sound-btn.playing .btn-label { color: #fff; }
   .sound-btn.playing .btn-sub { color: #c9d1ea; }
   .play-indicator {
-    margin-top: auto;
+    margin-top: 2px;
     width: 34px; height: 34px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     background: #edf0f8; flex-shrink: 0;
@@ -222,7 +225,7 @@
   }
   .sound-btn.playing .pulse-ring { opacity: 1; animation: pulse 1.5s ease-out infinite; }
   @keyframes pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
-  @media (max-width: 380px) { .btn-sub { display: none; } .sound-btn { min-height: 116px; } }
+  @media (max-width: 330px) { .btn-sub { display: none; } }
 
   .cat-medical { color: var(--medical); }
   .cat-fire { color: var(--fire); }
@@ -272,9 +275,11 @@
   }
   .locked-card .lk { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .locked-card .lk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; }
-  .locked-card b { font-size: 17px; color: var(--navy); }
-  .locked-card span.go { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .locked-card:hover { border-color: var(--navy); }
+  .locked-card > b { font-size: 17px; color: var(--navy); }
+  .locked-card { gap: 10px; max-width: 760px; }
+  .locked-card .mpv { margin: 4px 0; }
+  .lk-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .lk-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent); text-underline-offset: 3px; }
 
   /* Scenario builder */
   .builder { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 32px; box-shadow: var(--sh-flat); }
@@ -348,7 +353,7 @@
   .app-foot a:hover { text-decoration: underline; }
 
   @media (min-width: 760px) {
-    .hdr-row, .tabs, .search-row, .grid-section { padding-left: 32px; padding-right: 32px; }
+    .hdr-row, .filter-row, .grid-section { padding-left: 32px; padding-right: 32px; }
   }
   @media (max-width: 400px) {
     .hdr-row { gap: 8px; padding: 8px 12px; }
@@ -363,6 +368,8 @@
   @media (max-width: 350px) { .status-bar { display: none; } }
   @media (prefers-reduced-motion: reduce) { .pulse-ring, .mixer-wave span { animation: none !important; } }
 </style>
+<link rel="stylesheet" href="/assets/monitor-preview.css?v=3">
+<script src="/assets/monitor-preview.js?v=3" defer></script>
 </head>
 <body>
 
@@ -399,41 +406,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <!-- STICKY TABS + SEARCH -->
 <div class="tabs-search-sticky">
-<div class="tabs" role="group" aria-label="Sound types">
-  <button class="tab active" onclick="switchTab('all')">
-    <span class="tab-dot" style="background:#8a93aa"></span>All
-  </button>
-  <button class="tab" onclick="switchTab('general')">
-    <span class="tab-dot" style="background:var(--general)"></span>Environment
-  </button>
-  <button class="tab" onclick="switchTab('medical')">
-    <span class="tab-dot" style="background:var(--medical)"></span>Medical
-  </button>
-  <button class="tab" onclick="switchTab('fire')">
-    <span class="tab-dot" style="background:var(--fire)"></span>Fire &amp; Rescue
-  </button>
-  <button class="tab" onclick="switchTab('police')">
-    <span class="tab-dot" style="background:var(--police)"></span>Police / Road
-  </button>
-  <button class="tab" onclick="switchTab('military')">
-    <span class="tab-dot" style="background:var(--military)"></span>Military
-  </button>
-  <button class="tab" onclick="switchTab('clinical')">
-    <span class="tab-dot" style="background:var(--clinical)"></span>Clinical
-  </button>
-  <button class="tab" onclick="switchTab('scenarios')">
-    <span class="tab-dot" style="background:var(--navy)"></span>⚡ Scenarios
-  </button>
-</div>
-
-<!-- Search bar -->
-<div class="search-row">
+<div class="filter-row">
+  <div class="cat-box">
+    <label class="vh" for="catSelect">Sound type</label>
+    <select id="catSelect" onchange="switchTab(this.value)">
+      <option value="all">All sounds</option>
+      <option value="general">🌍 Environment</option>
+      <option value="medical">🚑 Medical</option>
+      <option value="fire">🔥 Fire &amp; Rescue</option>
+      <option value="police">🚔 Police / Road</option>
+      <option value="military">🪖 Military</option>
+      <option value="clinical">🩺 Clinical</option>
+      <option value="scenarios">⚡ Scenarios</option>
+    </select>
+    <svg class="cat-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
   <div class="search-box">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
     <input
       id="searchInput"
       type="search"
-      placeholder="Search sounds..."
+      placeholder="Search sounds"
       aria-label="Search sounds"
       oninput="searchSounds(this.value)"
       autocomplete="off"
@@ -479,11 +472,13 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="section-label">🪖 Military / Combat Medic</div>
   <div class="sound-grid" id="grid-military-all"></div>
 
-  <a class="locked-card" href="https://digitaltrainingcentre.com/simulated-patient.html" target="_blank" rel="noopener">
+  <div class="locked-card">
     <span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Licence holders only</span>
     <b>Simulated patient, patient monitor and NEWS2 scoring</b>
-    <span>These are part of the Digital Training Centre Simulator, available with a licence. <span class="go">Find out more</span></span>
-  </a>
+    <span>Part of the Digital Training Centre Simulator, available with a licence. Watch the training monitor for 30 seconds:</span>
+    <div class="mpv" data-monitor-preview></div>
+    <span class="lk-links"><a href="https://digitaltrainingcentre.com/simulated-patient.html" target="_blank" rel="noopener">Find out more</a><a href="https://digitaltrainingcentre.com/licence.html#contact" target="_blank" rel="noopener">Become a licence holder</a></span>
+  </div>
 </div>
 
 <div class="grid-section" id="tab-medical">
@@ -1094,9 +1089,9 @@ function buildGrids() {
 }
 
 function switchTab(tab) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  const sel = document.getElementById('catSelect');
+  if (sel && sel.value !== tab) sel.value = tab;
   document.querySelectorAll('.grid-section').forEach(s => s.classList.remove('active'));
-  event.currentTarget.classList.add('active');
   document.getElementById(`tab-${tab}`).classList.add('active');
   // Clear search when switching tabs
   const si = document.getElementById('searchInput');
@@ -1113,8 +1108,8 @@ function searchSounds(query) {
   if (!q) {
     // Restore previous tab
     searchSection.style.display = 'none';
-    const activeTab = document.querySelector('.tab.active');
-    const tabId = activeTab ? activeTab.getAttribute('onclick').match(/'(\w+)'/)[1] : 'all';
+    const sel = document.getElementById('catSelect');
+    const tabId = sel ? sel.value : 'all';
     document.querySelectorAll('.grid-section').forEach(s => s.classList.remove('active'));
     document.getElementById(`tab-${tabId}`).classList.add('active');
     return;

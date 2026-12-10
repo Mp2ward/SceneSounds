@@ -1,5 +1,5 @@
 // Bump this name whenever the app's files change, so returning users get the new ones.
-const CACHE_NAME = 'scenesounds-dtc-v2';
+const CACHE_NAME = 'scenesounds-dtc-v3';
 const BASE_URL = 'https://6a0b3f899caeeb832e0d9916--prismatic-stroopwafel-8c8443.netlify.app';
 
 const ASSETS = [
@@ -9,7 +9,9 @@ const ASSETS = [
   '/assets/dtc-icon.svg',
   '/icon-192.png',
   '/icon-512.png',
-  '/apple-touch-icon.png'
+  '/apple-touch-icon.png',
+  '/assets/monitor-preview.css?v=3',
+  '/assets/monitor-preview.js?v=3'
 ];
 
 // Install — cache core files
