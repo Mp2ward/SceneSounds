@@ -1,18 +1,24 @@
-const CACHE_NAME = 'sector3sounds-v1';
+// Bump this name whenever the app's files change, so returning users get the new ones.
+const CACHE_NAME = 'scenesounds-dtc-v2';
 const BASE_URL = 'https://6a0b3f899caeeb832e0d9916--prismatic-stroopwafel-8c8443.netlify.app';
 
 const ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json'
+  '/manifest.json',
+  '/assets/dtc-icon.svg',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/apple-touch-icon.png'
 ];
 
 // Install — cache core files
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      console.log('[S3 Sounds] Caching app shell');
-      return cache.addAll(ASSETS);
+      console.log('[SceneSounds] Caching app shell');
+      // 'reload' skips the browser's own cache, so the new files are fetched fresh
+      return cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' })));
     })
   );
   self.skipWaiting();

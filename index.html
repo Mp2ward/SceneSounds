@@ -1,19 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Scene Sounds — Immersive Scenario</title>
+<title>SceneSounds: free training soundboard | Digital Training Centre</title>
+<meta name="description" content="Free soundboard for scenario-based training, no sign-up. Environment and medical sounds to play through a speaker from a phone, tablet or laptop. Part of the Digital Training Centre Simulator.">
+<link rel="canonical" href="https://scenesounds.app/">
+<link rel="icon" type="image/svg+xml" href="/assets/dtc-icon.svg">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0a0c0f">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scene Sounds">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SceneSounds">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -24,293 +30,199 @@
   }
 </script>
 <style>
+  /* SceneSounds app, in the Digital Training Centre look (digitaltrainingcentre.com). */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #0a0c0f;
-    --surface: #111418;
-    --border: #1e2329;
-    --text: #e8eaed;
-    --muted: #5a6270;
-    --medical: #00c9a7;
-    --fire: #ff6b35;
-    --police: #4a9eff;
-    --general: #b48aff;
-    --military: #8ab840;
-    --clinical: #f472b6;
-    --active-glow: 0 0 20px currentColor;
+    color-scheme: light;
+    --navy: #0d1b4c;
+    --ink: #16203d;
+    --accent: #2446b8;
+    --ground: #f6f7fb;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --border: #d9deea;
+    --line: #e3e6ee;
+    --text: #16203d;
+    --muted: #56607a;
+    /* sound type colours, dark enough to read on white */
+    --medical: #b01816;
+    --fire: #b4500f;
+    --police: #2b4aa8;
+    --general: #176330;
+    --military: #4f6b1f;
+    --clinical: #7a3fa0;
+    --font: "Commissioner", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --sh-flat: 3px 4px 10px rgba(13,27,76,.07);
   }
 
+  html { -webkit-text-size-adjust: 100%; background: #fff; }
   body {
-    font-family: 'Barlow', sans-serif;
+    font-family: var(--font);
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     padding-bottom: 100px;
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.45;
   }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  a { color: var(--accent); }
 
-  /* Header */
-  header {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    background: rgba(10,12,15,0.95);
-    backdrop-filter: blur(12px);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+  /* Header: Digital Training Centre lockup with the SceneSounds name */
+  .app-hdr {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
   }
-  .logo {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 1.6rem;
-    letter-spacing: 0.08em;
-    color: var(--text);
+  .hdr-row {
+    max-width: 1240px; margin: 0 auto;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px;
   }
-  .logo span { color: var(--fire); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; text-decoration: none; min-width: 0; }
+  .brand img { width: 40px; height: 40px; flex: none; }
+  .brand span { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+  .brand small { font: 700 10.5px/1.15 var(--font); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .brand b { font: 800 20px/1.1 var(--font); letter-spacing: -.02em; color: var(--navy); }
+  .hdr-contact {
+    flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+    border: 1.5px solid #c5cbdc; border-radius: 6px; background: #fff;
+    color: var(--navy); font: 600 14.5px/1 var(--font); text-decoration: none;
+  }
+  .hdr-contact:hover { border-color: var(--navy); }
   .status-bar {
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
+    flex: none;
+    font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
   }
   .status-bar .dot {
-    display: inline-block;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: #2a2e35;
-    margin-right: 6px;
-    vertical-align: middle;
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #c5cbdc; margin-right: 6px; vertical-align: 1px;
     transition: background 0.3s;
   }
-  .status-bar.playing .dot { background: var(--medical); box-shadow: 0 0 8px var(--medical); }
+  .status-bar.playing { color: var(--general); }
+  .status-bar.playing .dot { background: var(--general); box-shadow: 0 0 0 3px rgba(23,99,48,.18); }
 
-  /* Now playing bar */
-  #nowPlaying {
-    display: none;
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 14px 24px;
-    z-index: 200;
-    align-items: center;
-    gap: 16px;
+  /* Slim link to the main site, always in view */
+  .sim-banner {
+    display: block; text-align: center;
+    padding: 7px 16px; background: var(--navy); color: #fff;
+    font-size: 13.5px; font-weight: 500; line-height: 1.3; text-decoration: none;
   }
-  #nowPlaying.visible { display: flex; }
-  .np-icon {
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-  }
-  .np-info { flex: 1; }
-  .np-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-  }
-  .np-sub {
-    font-size: 0.72rem;
-    color: var(--muted);
-    margin-top: 2px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .np-wave {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    height: 24px;
-  }
-  .np-wave span {
-    display: block;
-    width: 3px;
-    background: var(--fire);
-    border-radius: 2px;
-    animation: wave 1s ease-in-out infinite;
-  }
-  .np-wave span:nth-child(2) { animation-delay: 0.15s; }
-  .np-wave span:nth-child(3) { animation-delay: 0.3s; }
-  .np-wave span:nth-child(4) { animation-delay: 0.45s; }
-  .np-wave span:nth-child(5) { animation-delay: 0.6s; }
-  @keyframes wave {
-    0%, 100% { height: 4px; }
-    50% { height: 22px; }
-  }
-  .stop-all-btn {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 7px 14px;
-    border-radius: 6px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .stop-all-btn:hover { border-color: var(--fire); color: var(--fire); }
+  .sim-banner b { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .sim-banner:hover b { text-decoration-thickness: 2px; }
 
-  /* Category tabs */
+  /* Category tabs and search, kept in view under the header */
+  .tabs-search-sticky {
+    position: sticky;
+    top: var(--hdr-h, 98px);
+    z-index: 90;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 12px -10px rgba(13,27,76,.25);
+  }
   .tabs {
-    display: flex;
-    overflow-x: auto;
-    gap: 0;
+    display: flex; overflow-x: auto; gap: 2px;
+    max-width: 1240px; margin: 0 auto;
     padding: 0 16px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
     scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
-  .tabs-search-sticky {
-    position: sticky;
-    top: 65px;
-    z-index: 90;
-    background: rgba(10,12,15,0.97);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
   .tab {
-    padding: 16px 20px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    border: none;
-    background: none;
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
+    min-height: 52px; padding: 0 14px;
+    font: 600 15.5px/1 var(--font);
+    color: #5e6577;
+    border: none; background: none; cursor: pointer;
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
     white-space: nowrap;
-    transition: all 0.2s;
   }
-  .tab:hover { color: var(--text); }
-  .tab.active { color: var(--text); border-bottom-color: var(--fire); }
-  .tab .tab-dot {
-    display: inline-block;
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    margin-right: 8px;
-    vertical-align: middle;
+  .tab:hover { color: var(--navy); }
+  .tab.active { color: var(--navy); font-weight: 700; border-bottom-color: var(--accent); }
+  .tab .tab-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+  .search-row { max-width: 1240px; margin: 0 auto; padding: 10px 16px; }
+  .search-box { position: relative; }
+  .search-box svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 2.2; pointer-events: none; }
+  #searchInput {
+    width: 100%; min-height: 48px;
+    background: var(--ground); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 10px 14px 10px 42px;
+    font: 500 16px/1.2 var(--font); color: var(--text);
+    outline: none; -webkit-appearance: none; appearance: none;
   }
+  #searchInput::placeholder { color: #737b92; }
+  #searchInput:focus { border-color: var(--navy); background: #fff; }
 
-  /* Grid */
-  .grid-section { display: none; padding: 24px 16px; }
+  /* Sections and sound grid */
+  .grid-section { display: none; padding: 20px 16px; max-width: 1240px; margin: 0 auto; }
   .grid-section.active { display: block; }
+  .intro-line { margin: 4px 2px 14px; font-size: 15px; color: var(--muted); }
+  .intro-line b { color: var(--navy); }
   .section-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 14px;
-    padding-left: 2px;
+    font: 700 18px/1.2 var(--font); letter-spacing: -.01em;
+    color: var(--navy);
+    margin: 6px 0 12px; padding-left: 2px;
   }
   .sound-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
   }
-  @media (min-width: 500px) { .sound-grid { grid-template-columns: repeat(4, 1fr); } }
-  @media (min-width: 768px) { .sound-grid { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 560px) { .sound-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 800px) { .sound-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 1080px) { .sound-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
-  /* Sound buttons */
+  /* Sound tiles: white with a coloured top edge; navy when playing, so it reads across the room */
   .sound-btn {
     position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 8px 10px;
+    min-height: 132px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 6px 12px;
     cursor: pointer;
     text-align: center;
-    transition: all 0.2s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
+    font-family: var(--font);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
     overflow: hidden;
+    box-shadow: inset 0 4px 0 currentColor, var(--sh-flat);
+    transition: background .15s, border-color .15s, transform .15s;
+    -webkit-tap-highlight-color: transparent;
   }
-  .sound-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.3s;
-    border-radius: 12px;
-  }
-  .sound-btn:hover { transform: translateY(-2px); border-color: #2e3540; }
-  .sound-btn.playing {
-    border-color: currentColor;
-    transform: translateY(-2px);
-  }
-  .sound-btn.playing::before { opacity: 0.06; background: currentColor; }
-
-  .btn-icon {
-    font-size: 1.4rem;
-    line-height: 1;
-    display: block;
-  }
+  .sound-btn:hover { border-color: #aeb6cc; }
+  .sound-btn:active { transform: scale(.98); }
+  .sound-btn.playing { background: var(--navy); border-color: var(--navy); }
+  .btn-icon { font-size: 1.7rem; line-height: 1; display: block; }
   .btn-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text);
-    line-height: 1.2;
+    font-weight: 700; font-size: 14.5px; line-height: 1.2;
+    color: var(--navy);
+    overflow-wrap: anywhere;
   }
-  .btn-sub {
-    font-size: 0.75rem;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-    line-height: 1.3;
-  }
+  .btn-sub { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .sound-btn.playing .btn-label { color: #fff; }
+  .sound-btn.playing .btn-sub { color: #c9d1ea; }
   .play-indicator {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--border);
-    transition: all 0.2s;
-    flex-shrink: 0;
+    margin-top: auto;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #edf0f8; flex-shrink: 0;
   }
-  .play-indicator svg { width: 10px; height: 10px; fill: var(--muted); transition: fill 0.2s; }
-  .sound-btn.playing .play-indicator {
-    background: currentColor;
-  }
-  .sound-btn.playing .play-indicator svg { fill: #0a0c0f; }
-
-  /* Pulse ring on playing */
+  .play-indicator svg { width: 12px; height: 12px; fill: var(--navy); }
+  .play-indicator .i-stop { display: none; }
+  .sound-btn.playing .play-indicator { background: #fff; }
+  .sound-btn.playing .play-indicator .i-play { display: none; }
+  .sound-btn.playing .play-indicator .i-stop { display: block; }
   .pulse-ring {
-    position: absolute;
-    top: 10px; right: 10px;
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0;
-    transition: opacity 0.2s;
+    position: absolute; top: 12px; right: 10px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #5fd38a; opacity: 0;
   }
-  .sound-btn.playing .pulse-ring {
-    opacity: 1;
-    animation: pulse 1.5s ease-out infinite;
-  }
-  @keyframes pulse {
-    0% { transform: scale(1); opacity: 0.8; }
-    100% { transform: scale(3); opacity: 0; }
-  }
+  .sound-btn.playing .pulse-ring { opacity: 1; animation: pulse 1.5s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+  @media (max-width: 380px) { .btn-sub { display: none; } .sound-btn { min-height: 116px; } }
 
   .cat-medical { color: var(--medical); }
   .cat-fire { color: var(--fire); }
@@ -319,77 +231,137 @@
   .cat-military { color: var(--military); }
   .cat-clinical { color: var(--clinical); }
 
-  /* Volume control */
+  /* Master volume */
   .volume-bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 20px;
-    background: var(--surface);
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px;
+    background: var(--ground);
+    border: 1px solid var(--line);
     border-radius: 12px;
-    margin-bottom: 24px;
-    border: 1px solid var(--border);
+    margin-bottom: 22px;
   }
-  .vol-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    width: 60px;
-    flex-shrink: 0;
-  }
+  .vol-label { font-size: 14px; font-weight: 700; color: var(--navy); flex-shrink: 0; }
+  .vol-val { font-weight: 700; font-size: 15px; color: var(--navy); width: 44px; text-align: right; flex-shrink: 0; }
   input[type=range] {
-    flex: 1;
-    -webkit-appearance: none;
-    height: 3px;
-    background: var(--border);
-    border-radius: 2px;
-    outline: none;
+    flex: 1; min-width: 0;
+    -webkit-appearance: none; appearance: none;
+    height: 6px; background: var(--border); border-radius: 3px;
+    outline: none; accent-color: var(--navy);
+    padding: 0; margin: 0;
   }
   input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: var(--fire);
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--navy); border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(13,27,76,.4);
     cursor: pointer;
   }
-  .vol-val {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    color: var(--muted);
-    width: 35px;
-    text-align: right;
+  input[type=range]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--navy); border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(13,27,76,.4); cursor: pointer;
   }
+  input[type=range]:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
 
-  /* Info banner */
-  .info-banner {
-    background: rgba(255,107,53,0.08);
-    border: 1px solid rgba(255,107,53,0.2);
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.5;
-    margin-bottom: 24px;
+  /* Locked preview of the licensed Simulated Patient suite */
+  .locked-card {
+    display: grid; gap: 6px;
+    margin: 8px 0 28px; padding: 18px 18px 20px;
+    border: 1.5px dashed #aeb6cc; border-radius: 14px;
+    background: var(--ground); color: var(--text); text-decoration: none;
   }
-  .info-banner strong { color: var(--fire); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; }
+  .locked-card .lk { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .locked-card .lk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+  .locked-card b { font-size: 17px; color: var(--navy); }
+  .locked-card span.go { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .locked-card:hover { border-color: var(--navy); }
 
+  /* Scenario builder */
+  .builder { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 32px; box-shadow: var(--sh-flat); }
+  .builder-h { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .builder-h b { display: block; font-size: 18px; font-weight: 800; color: var(--navy); }
+  .builder-h small { display: block; font-size: 13.5px; color: var(--muted); }
+  .builder label.bl { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  #custom-name { width: 100%; min-height: 46px; background: var(--ground); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px; font: 500 16px/1.2 var(--font); color: var(--text); outline: none; }
+  #custom-name:focus { border-color: var(--navy); background: #fff; }
+  .save-btn { width: 100%; min-height: 50px; background: var(--navy); border: 0; color: #fff; border-radius: 6px; font: 700 16px/1 var(--font); cursor: pointer; }
+  .save-btn:hover { background: #1a2c6b; }
+
+  .scenario-card, .custom-card { color: var(--text); box-shadow: var(--sh-flat); }
   .sound-btn.coming-soon {
-    background: rgba(255,255,255,0.02) !important;
+    background: var(--ground) !important;
     border-color: var(--border) !important;
     pointer-events: none;
   }
   .scenario-card.scenario-active {
-    box-shadow: 0 0 0 1px currentColor inset;
-    background: rgba(255,255,255,0.04);
+    box-shadow: 0 0 0 2px var(--navy) inset;
+    background: #edf0f8 !important;
   }
   .scenario-card.scenario-active .sc-play-icon {
-    background: currentColor !important;
-    color: #0a0c0f;
+    background: var(--navy) !important;
+    border-color: var(--navy) !important;
+    color: #fff;
   }
+
+  /* Active sounds mixer, fixed at the bottom */
+  #mixerBtn { box-shadow: 0 -8px 24px rgba(13,27,76,.14); }
+  .mixer-bar {
+    background: #fff; border-top: 1px solid var(--line);
+    padding: 10px max(16px, calc((100% - 1240px) / 2 + 16px)); display: flex; align-items: center; gap: 12px;
+    cursor: pointer; user-select: none;
+  }
+  .mixer-wave { display: flex; align-items: center; gap: 3px; height: 22px; flex: none; }
+  .mixer-wave span { display: block; width: 4px; background: var(--navy); border-radius: 2px; animation: wave 1s ease-in-out infinite; }
+  .mixer-wave span:nth-child(2) { animation-delay: .15s; }
+  .mixer-wave span:nth-child(3) { animation-delay: .3s; }
+  .mixer-wave span:nth-child(4) { animation-delay: .45s; }
+  @keyframes wave { 0%, 100% { height: 5px; } 50% { height: 22px; } }
+  .mixer-info { flex: 1; min-width: 0; }
+  #mixerTitle { font-weight: 800; font-size: 15.5px; color: var(--navy); }
+  #mixerCount { font-size: 13px; color: var(--muted); margin-top: 1px; }
+  #mixerChevron { color: var(--muted); font-size: .8rem; transition: transform .3s; flex: none; }
+  .mix-btn {
+    flex: none; min-height: 46px; padding: 0 14px; border-radius: 6px;
+    border: 1.5px solid #c5cbdc; background: #fff; color: var(--navy);
+    font: 700 15px/1 var(--font); cursor: pointer; white-space: nowrap;
+  }
+  .mix-btn:hover { border-color: var(--navy); }
+  .mix-btn.stop { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .mix-btn.stop:hover { background: #1a2c6b; }
+  #mixerPanel { background: #fff; border-top: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .mixer-inner { padding: 10px 16px 16px; max-width: 1240px; margin: 0 auto; }
+  .mixer-master { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ground); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; }
+  .mixer-master span:first-child { font-size: 13px; font-weight: 800; color: var(--navy); width: 56px; flex-shrink: 0; }
+  #masterVolVal { font-weight: 700; font-size: 14px; color: var(--navy); width: 40px; text-align: right; }
+  #mixerRows button { min-width: 40px; min-height: 40px; color: var(--navy) !important; }
+
+  /* Footer */
+  .app-foot {
+    max-width: 1240px; margin: 0 auto;
+    border-top: 1px solid var(--line);
+    padding: 22px 16px 28px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px;
+    font-size: 14px; color: var(--muted);
+  }
+  .app-foot nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .app-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+  .app-foot a:hover { text-decoration: underline; }
+
+  @media (min-width: 760px) {
+    .hdr-row, .tabs, .search-row, .grid-section { padding-left: 32px; padding-right: 32px; }
+  }
+  @media (max-width: 400px) {
+    .hdr-row { gap: 8px; padding: 8px 12px; }
+    .brand { gap: 8px; }
+    .brand img { width: 36px; height: 36px; }
+    .brand b { font-size: 18px; }
+    .hdr-contact { padding: 0 10px; font-size: 14px; }
+    .mixer-bar { gap: 8px; padding: 10px 12px; }
+    .mix-btn { padding: 0 11px; font-size: 14px; }
+  }
+  @media (max-width: 400px) { .brand small { display: none; } }
+  @media (max-width: 350px) { .status-bar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pulse-ring, .mixer-wave span { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -400,51 +372,36 @@ let currentPlan = 'pro';
 
 document.addEventListener('DOMContentLoaded', () => {
   document.body.style.visibility = 'visible';
+  const hdr = document.getElementById('appHdr');
+  const setHdr = () => document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+  setHdr(); window.addEventListener('resize', setHdr);
   buildGrids();
   buildScenarios();
 });
 </script>
 
 
-<header>
-  <div style="display:flex;align-items:center;gap:14px;">
-    <!-- Scene Sounds Logo Mark -->
-    <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="10" y="35" width="10" height="30" rx="5" fill="#ff6b35"/>
-      <rect x="25" y="20" width="10" height="60" rx="5" fill="#ff6b35" opacity="0.85"/>
-      <rect x="40" y="10" width="10" height="80" rx="5" fill="#ff6b35"/>
-      <rect x="55" y="20" width="10" height="60" rx="5" fill="#ff6b35" opacity="0.85"/>
-      <rect x="70" y="35" width="10" height="30" rx="5" fill="#ff6b35" opacity="0.7"/>
-      <rect x="85" y="42" width="10" height="16" rx="5" fill="#ff6b35" opacity="0.5"/>
-    </svg>
-    <div>
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:0.1em;color:var(--text);line-height:1;">SCENE <span style="color:#ff6b35;">SOUNDS</span></div>
-      <div style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-top:2px;">Immersive Scenario</div>
+<header class="app-hdr" id="appHdr">
+  <div class="hdr-row">
+    <a class="brand" href="/" aria-label="SceneSounds, part of Digital Training Centre">
+      <img src="/assets/dtc-icon.svg" alt="" width="40" height="40">
+      <span><small>Digital Training Centre</small><b>SceneSounds</b></span>
+    </a>
+    <div class="status-bar" id="statusBar" role="status">
+      <span class="dot"></span>STANDBY
     </div>
+    <a class="hdr-contact" href="https://digitaltrainingcentre.com/licence.html#contact" target="_blank" rel="noopener">Contact</a>
   </div>
-  <div class="status-bar" id="statusBar">
-    <span class="dot"></span>STANDBY
-  </div>
-  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-    <a href="mailto:info@scenesounds.app" style="
-      background:none;border:1px solid var(--border);color:var(--muted);
-      padding:6px 14px;border-radius:6px;
-      font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.75rem;
-      letter-spacing:0.1em;text-transform:uppercase;
-      text-decoration:none;flex-shrink:0;
-      transition:all 0.2s;
-    " onmouseover="this.style.borderColor='#ff6b35';this.style.color='#ff6b35'"
-       onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Contact</a>
-  </div>
+  <a class="sim-banner" href="https://digitaltrainingcentre.com/simulated-patient.html" target="_blank" rel="noopener">Part of the Digital Training Centre Simulator: <b>see more</b></a>
 </header>
 
 
 
 <!-- STICKY TABS + SEARCH -->
 <div class="tabs-search-sticky">
-<div class="tabs">
+<div class="tabs" role="group" aria-label="Sound types">
   <button class="tab active" onclick="switchTab('all')">
-    <span class="tab-dot" style="background:#5a6270"></span>All
+    <span class="tab-dot" style="background:#8a93aa"></span>All
   </button>
   <button class="tab" onclick="switchTab('general')">
     <span class="tab-dot" style="background:var(--general)"></span>Environment
@@ -453,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <span class="tab-dot" style="background:var(--medical)"></span>Medical
   </button>
   <button class="tab" onclick="switchTab('fire')">
-    <span class="tab-dot" style="background:var(--fire)"></span>Fire & Rescue
+    <span class="tab-dot" style="background:var(--fire)"></span>Fire &amp; Rescue
   </button>
   <button class="tab" onclick="switchTab('police')">
     <span class="tab-dot" style="background:var(--police)"></span>Police / Road
@@ -464,30 +421,22 @@ document.addEventListener('DOMContentLoaded', () => {
   <button class="tab" onclick="switchTab('clinical')">
     <span class="tab-dot" style="background:var(--clinical)"></span>Clinical
   </button>
-  <button class="tab" onclick="switchTab('scenarios')" style="color:var(--fire);">
-    <span class="tab-dot" style="background:var(--fire)"></span>⚡ Scenarios
+  <button class="tab" onclick="switchTab('scenarios')">
+    <span class="tab-dot" style="background:var(--navy)"></span>⚡ Scenarios
   </button>
 </div>
 
 <!-- Search bar -->
-<div style="padding:10px 16px 4px;">
-  <div style="position:relative;">
-    <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:0.85rem;pointer-events:none;">🔍</span>
+<div class="search-row">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
     <input
       id="searchInput"
       type="search"
       placeholder="Search sounds..."
+      aria-label="Search sounds"
       oninput="searchSounds(this.value)"
       autocomplete="off"
-      style="
-        width:100%;box-sizing:border-box;
-        background:#0a0c0f;border:1px solid var(--border);border-radius:8px;
-        padding:9px 12px 9px 34px;
-        font-family:'Barlow',sans-serif;font-size:0.88rem;color:var(--text);
-        outline:none;transition:border-color 0.2s;
-      "
-      onfocus="this.style.borderColor='var(--fire)'"
-      onblur="this.style.borderColor='var(--border)'"
     >
   </div>
 </div>
@@ -497,17 +446,18 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- Search results section (hidden by default) -->
 <div id="tab-search" class="grid-section" style="display:none;padding:12px 16px;">
   <div class="sound-grid" id="grid-search"></div>
-  <p id="search-empty" style="display:none;color:var(--muted);font-size:0.85rem;text-align:center;padding:24px 0;">No sounds found</p>
+  <p id="search-empty" style="display:none;color:var(--muted);font-size:1rem;text-align:center;padding:24px 0;">No sounds found</p>
 </div>
 
 <!-- ALL TAB -->
 <div class="grid-section active" id="tab-all">
 
-  <div style="padding: 16px 4px 0">
+  <p class="intro-line"><b>Free soundboard, no sign-up.</b> Tap a sound to start it and tap again to stop. Play as many together as you need.</p>
+  <div>
     <div class="volume-bar">
-      <span class="vol-label">Volume</span>
-      <input type="range" id="masterVol" class="master-vol-slider" class="master-vol-slider" min="0" max="100" value="80" oninput="setVolume(this.value)">
-      <span class="vol-val" id="volDisplay" class="master-vol-val">80%</span>
+      <label class="vol-label" for="masterVol">Volume</label>
+      <input type="range" id="masterVol" class="master-vol-slider" min="0" max="100" value="80" oninput="setVolume(this.value)">
+      <span class="vol-val master-vol-val" id="volDisplay">80%</span>
     </div>
   </div>
 
@@ -528,6 +478,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <div class="section-label">🪖 Military / Combat Medic</div>
   <div class="sound-grid" id="grid-military-all"></div>
+
+  <a class="locked-card" href="https://digitaltrainingcentre.com/simulated-patient.html" target="_blank" rel="noopener">
+    <span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Licence holders only</span>
+    <b>Simulated patient, patient monitor and NEWS2 scoring</b>
+    <span>These are part of the Digital Training Centre Simulator, available with a licence. <span class="go">Find out more</span></span>
+  </a>
 </div>
 
 <div class="grid-section" id="tab-medical">
@@ -547,18 +503,18 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 
 <div class="grid-section" id="tab-military">
-  <div style="padding: 16px 4px 0">
+  <div>
     <div class="volume-bar">
       <span class="vol-label">Volume</span>
-      <input type="range" class="master-vol-slider" min="0" max="100" value="80" oninput="setVolume(this.value)">
-      <span class="vol-val">80%</span>
+      <input type="range" class="master-vol-slider" min="0" max="100" value="80" oninput="setVolume(this.value)" aria-label="Master volume">
+      <span class="vol-val master-vol-val">80%</span>
     </div>
   </div>
   <div class="sound-grid" id="grid-military"></div>
 </div>
 
 <div class="grid-section" id="tab-scenarios">
-  <div class="section-label" style="padding-top:16px;">🚨 Emergency Services</div>
+  <div class="section-label">🚨 Emergency Services</div>
   <div id="scenario-grid-es" style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;"></div>
 
   <div class="section-label">🪖 Military</div>
@@ -566,58 +522,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <div class="section-label">💾 My Saved Scenarios</div>
   <div id="scenario-grid-custom" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
-    <div id="no-custom-msg" style="color:var(--muted);font-size:0.8rem;padding:12px 4px;letter-spacing:0.04em;">No saved scenarios yet — build one below.</div>
+    <div id="no-custom-msg" style="color:var(--muted);font-size:0.95rem;padding:12px 4px;">No saved scenarios yet — build one below.</div>
   </div>
 
   <!-- Builder -->
-  <div id="scenario-builder" style="
-    background:var(--surface);
-    border:1px solid #b48aff44;
-    border-radius:14px;
-    padding:20px;
-    margin-bottom:32px;
-  ">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
-      <span style="font-size:1.4rem;">🛠️</span>
+  <div id="scenario-builder" class="builder">
+    <div class="builder-h">
+      <span style="font-size:1.5rem;">🛠️</span>
       <div>
-        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.08em;color:#b48aff;">MAKE YOUR OWN</div>
-        <div style="font-size:0.7rem;color:var(--muted);margin-top:1px;">Pick sounds, set volumes, name it, save it</div>
+        <b>Make your own</b>
+        <small>Pick sounds, set volumes, name it, save it</small>
       </div>
     </div>
 
     <!-- Name field -->
     <div style="margin-bottom:16px;">
-      <label style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;">Scenario Name</label>
-      <input id="custom-name" type="text" placeholder="e.g. Mountain Rescue, Urban Patrol…" maxlength="40" style="
-        width:100%;background:#0a0c0f;border:1px solid var(--border);
-        border-radius:8px;padding:10px 14px;
-        font-family:'Barlow',sans-serif;font-size:0.9rem;color:var(--text);
-        outline:none;transition:border-color 0.2s;
-      " onfocus="this.style.borderColor='#b48aff'" onblur="this.style.borderColor='var(--border)'">
+      <label class="bl" for="custom-name">Scenario name</label>
+      <input id="custom-name" type="text" placeholder="e.g. Mountain Rescue, Urban Patrol…" maxlength="40">
     </div>
 
     <!-- Icon picker -->
     <div style="margin-bottom:16px;">
-      <label style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px;">Icon</label>
+      <label class="bl">Icon</label>
       <div style="display:flex;flex-wrap:wrap;gap:6px;" id="icon-picker">
       </div>
     </div>
 
     <!-- Sound selector -->
     <div style="margin-bottom:18px;">
-      <label style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px;">Select Sounds & Set Volumes</label>
+      <label class="bl">Select sounds and set volumes</label>
       <div id="builder-sound-list" style="display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto;padding-right:4px;"></div>
     </div>
 
     <!-- Save button -->
-    <button onclick="saveCustomScenario()" style="
-      width:100%;background:#b48aff;border:none;color:#0a0c0f;
-      padding:12px;border-radius:8px;
-      font-family:'Barlow Condensed',sans-serif;font-weight:900;
-      font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;
-      cursor:pointer;transition:opacity 0.2s;
-    " onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">💾 Save Scenario</button>
-    <div id="builder-msg" style="text-align:center;font-size:0.75rem;color:var(--muted);margin-top:8px;min-height:18px;"></div>
+    <button class="save-btn" onclick="saveCustomScenario()">💾 Save scenario</button>
+    <div id="builder-msg" role="status" style="text-align:center;font-size:0.9rem;color:var(--muted);margin-top:8px;min-height:20px;"></div>
   </div>
 </div>
 
@@ -628,55 +567,25 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- Active Sounds Mixer Panel -->
 <div id="mixerBtn" style="display:none; position:fixed; bottom:0; left:0; right:0; z-index:300;">
   <!-- Collapsed bar -->
-  <div id="mixerBar" onclick="toggleMixer()" style="
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    cursor: pointer;
-    user-select: none;
-  ">
-    <div id="mixerWave" style="display:flex;align-items:center;gap:3px;height:20px;">
-      <span style="display:block;width:3px;background:var(--fire);border-radius:2px;animation:wave 1s ease-in-out infinite;"></span>
-      <span style="display:block;width:3px;background:var(--fire);border-radius:2px;animation:wave 1s ease-in-out 0.15s infinite;"></span>
-      <span style="display:block;width:3px;background:var(--fire);border-radius:2px;animation:wave 1s ease-in-out 0.3s infinite;"></span>
-      <span style="display:block;width:3px;background:var(--fire);border-radius:2px;animation:wave 1s ease-in-out 0.45s infinite;"></span>
+  <div id="mixerBar" class="mixer-bar" onclick="toggleMixer()">
+    <div id="mixerWave" class="mixer-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="mixer-info">
+      <div id="mixerTitle">Now playing</div>
+      <div id="mixerCount">0 sounds looping</div>
     </div>
-    <div style="flex:1;">
-      <div id="mixerTitle" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.05em;">ACTIVE MIXER</div>
-      <div id="mixerCount" style="font-size:0.7rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:1px;">0 sounds looping</div>
-    </div>
-    <div id="mixerChevron" style="color:var(--muted);font-size:0.8rem;transition:transform 0.3s;">▲</div>
-    <button onclick="event.stopPropagation();pauseAll()" id="pauseAllBtn" style="
-      background:none;border:1px solid var(--border);color:var(--muted);
-      padding:6px 12px;border-radius:6px;
-      font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.75rem;
-      letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;
-    ">⏸ Pause</button>
-    <button onclick="event.stopPropagation();stopAll()" style="
-      background:none;border:1px solid var(--border);color:var(--muted);
-      padding:6px 12px;border-radius:6px;
-      font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.75rem;
-      letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;
-    ">■ Stop</button>
+    <div id="mixerChevron" aria-hidden="true">▲</div>
+    <button class="mix-btn" onclick="event.stopPropagation();pauseAll()" id="pauseAllBtn">⏸ Pause</button>
+    <button class="mix-btn stop" onclick="event.stopPropagation();stopAll()">■ Stop all</button>
   </div>
 
   <!-- Expanded mixer panel -->
-  <div id="mixerPanel" style="
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s ease;
-  ">
-    <div style="padding: 6px 16px 16px;">
+  <div id="mixerPanel">
+    <div class="mixer-inner">
       <!-- Master volume -->
-      <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,107,53,0.06);border:1px solid rgba(255,107,53,0.15);border-radius:10px;margin-bottom:14px;">
-        <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--fire);width:52px;flex-shrink:0;">MASTER</span>
-        <input type="range" id="masterVolSlider" class="master-vol-slider" min="0" max="100" value="80" oninput="setMasterVolume(this.value)" style="flex:1;-webkit-appearance:none;height:3px;background:var(--border);border-radius:2px;outline:none;">
-        <span id="masterVolVal" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;color:var(--muted);width:32px;text-align:right;">80%</span>
+      <div class="mixer-master">
+        <span>Master</span>
+        <input type="range" id="masterVolSlider" class="master-vol-slider" min="0" max="100" value="80" oninput="setMasterVolume(this.value)" aria-label="Master volume">
+        <span id="masterVolVal">80%</span>
       </div>
       <!-- Per-sound rows injected here -->
       <div id="mixerRows"></div>
@@ -907,10 +816,10 @@ const sounds = [
 ];
 
 const catColor = {
-  medical: '#00c9a7', fire: '#ff6b35', police: '#4a9eff', general: '#b48aff', military: '#8ab840',
+  medical: '#b01816', fire: '#b4500f', police: '#2b4aa8', general: '#176330', military: '#4f6b1f', clinical: '#7a3fa0',
 };
 const catClass = {
-  medical: 'cat-medical', fire: 'cat-fire', police: 'cat-police', general: 'cat-general', military: 'cat-military',
+  medical: 'cat-medical', fire: 'cat-fire', police: 'cat-police', general: 'cat-general', military: 'cat-military', clinical: 'cat-clinical',
 };
 
 // Audio engine — uses real HTML5 Audio if URL provided, oscillator fallback otherwise
@@ -1081,7 +990,7 @@ function updateMixer() {
   } else {
     btn.style.display = 'block';
     statusBar.className = 'status-bar playing';
-    statusBar.innerHTML = `<span class="dot"></span>${count} ACTIVE`;
+    statusBar.innerHTML = `<span class="dot"></span>${count} PLAYING`;
     document.getElementById('mixerCount').textContent = `${count} sound${count !== 1 ? 's' : ''} looping`;
   }
 
@@ -1095,26 +1004,26 @@ function updateMixer() {
     const color = catColor[sound.cat];
 
     const row = document.createElement('div');
-    row.style.cssText = `display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid #1e2329;border-left:3px solid ${color};border-radius:8px;margin-bottom:8px;`;
+    row.style.cssText = `display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(13,27,76,0.03);border:1px solid #d9deea;border-left:3px solid ${color};border-radius:8px;margin-bottom:8px;`;
     row.innerHTML = `
       <span style="font-size:1.2rem;flex-shrink:0;">${sound.icon}</span>
       <div style="flex:1;min-width:0;">
-        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sound.label}</div>
+        <div style="font-family:var(--font);font-weight:700;font-size:0.82rem;letter-spacing:0.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sound.label}</div>
         <div style="display:flex;align-items:center;gap:8px;margin-top:5px;">
-          <span style="font-size:0.62rem;color:#5a6270;letter-spacing:0.06em;flex-shrink:0;">VOL</span>
+          <span style="font-size:0.62rem;color:#56607a;letter-spacing:0.06em;flex-shrink:0;">VOL</span>
           <input type="range" min="0" max="100" value="${vol}"
-            style="-webkit-appearance:none;flex:1;height:3px;background:#1e2329;border-radius:2px;outline:none;accent-color:${color};"
+            style="-webkit-appearance:none;flex:1;height:3px;background:#d9deea;border-radius:2px;outline:none;accent-color:${color};"
             oninput="setSoundVolume('${id}', this.value)" onchange="setSoundVolume('${id}', this.value)">
-          <span id="vol-val-${id}" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.75rem;color:#5a6270;width:30px;text-align:right;">${vol}%</span>
+          <span id="vol-val-${id}" style="font-family:var(--font);font-weight:700;font-size:0.75rem;color:#56607a;width:30px;text-align:right;">${vol}%</span>
         </div>
       </div>
       <button onclick="stopSingle('${id}')" style="
-        background:none;border:1px solid #1e2329;color:#5a6270;
+        background:none;border:1px solid #d9deea;color:#56607a;
         width:28px;height:28px;border-radius:6px;cursor:pointer;
         font-size:0.7rem;display:flex;align-items:center;justify-content:center;
         flex-shrink:0;transition:all 0.2s;
       " onmouseover="this.style.borderColor='${color}';this.style.color='${color}'"
-         onmouseout="this.style.borderColor='#1e2329';this.style.color='#5a6270'">✕</button>
+         onmouseout="this.style.borderColor='#d9deea';this.style.color='#56607a'">✕</button>
     `;
     rows.appendChild(row);
   });
@@ -1135,6 +1044,7 @@ function createSoundBtn(sound) {
   const isClinical = sound.cat === 'clinical';
   const btn = document.createElement('button');
   btn.className = `sound-btn ${catClass[sound.cat]} btn-${sound.id}`;
+  btn.type = 'button';
   btn.style.setProperty('color', catColor[sound.cat]);
 
   // Free plan locking — count sounds per category
@@ -1154,8 +1064,9 @@ function createSoundBtn(sound) {
       <span class="btn-icon">${sound.icon}</span>
       <span class="btn-label">${sound.label}</span>
       <span class="btn-sub">${sound.sub}</span>
-      <div class="play-indicator">
-        <svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg>
+      <div class="play-indicator" aria-hidden="true">
+        <svg class="i-play" viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg>
+        <svg class="i-stop" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" rx="1"/></svg>
       </div>
     `;
     btn.onclick = () => toggleSound(sound);
@@ -1237,7 +1148,7 @@ const scenarios = [
     label: 'Road Traffic Collision',
     sub: 'Multi-vehicle RTC with casualties',
     icon: '🚗',
-    color: '#4a9eff',
+    color: '#2b4aa8',
     tag: 'POLICE / MEDICAL',
     layers: [
       { id: 'siren',   vol: 90 },
@@ -1253,7 +1164,7 @@ const scenarios = [
     label: 'Structure Fire',
     sub: 'Residential fire with occupants',
     icon: '🔥',
-    color: '#ff6b35',
+    color: '#b4500f',
     tag: 'FIRE & RESCUE',
     layers: [
       { id: 'alarm',      vol: 90 },
@@ -1269,7 +1180,7 @@ const scenarios = [
     label: 'Mass Casualty Incident',
     sub: 'MCI — multiple patients, chaotic scene',
     icon: '🏥',
-    color: '#00c9a7',
+    color: '#0f7a6c',
     tag: 'MEDICAL / FIRE',
     layers: [
       { id: 'siren',      vol: 80 },
@@ -1285,7 +1196,7 @@ const scenarios = [
     label: 'Hazmat / Gas Leak',
     sub: 'Chemical incident, evacuation in progress',
     icon: '☣️',
-    color: '#f0c040',
+    color: '#8a6400',
     tag: 'FIRE & RESCUE',
     layers: [
       { id: 'hissing',    vol: 90 },
@@ -1300,7 +1211,7 @@ const scenarios = [
     label: 'First Aid Competition',
     sub: 'Competitive scenario with bystanders',
     icon: '🩺',
-    color: '#00c9a7',
+    color: '#0f7a6c',
     tag: 'MEDICAL',
     layers: [
       { id: 'crowd_fire', vol: 70 },
@@ -1314,7 +1225,7 @@ const scenarios = [
     label: 'Casualty Evacuation',
     sub: 'CASEVAC — extracting casualties from scene',
     icon: '🚑',
-    color: '#4a9eff',
+    color: '#2b4aa8',
     tag: 'MEDICAL / POLICE',
     layers: [
       { id: 'helicopter', vol: 90 },
@@ -1331,7 +1242,7 @@ const scenarios = [
     label: 'Active Contact',
     sub: 'Small arms fire, troops in contact',
     icon: '🔫',
-    color: '#8ab840',
+    color: '#4f6b1f',
     tag: 'MILITARY',
     layers: [
       { id: 'gunfire',      vol: 95 },
@@ -1345,7 +1256,7 @@ const scenarios = [
     label: 'IED Strike',
     sub: 'Post-blast, multiple casualties',
     icon: '💣',
-    color: '#ff6b35',
+    color: '#b4500f',
     tag: 'MILITARY / TCCC',
     layers: [
       { id: 'explosion_mil', vol: 100 },
@@ -1360,7 +1271,7 @@ const scenarios = [
     label: 'FOB Ambush',
     sub: 'Sustained attack, indirect fire incoming',
     icon: '🌪️',
-    color: '#ff4444',
+    color: '#b01816',
     tag: 'MILITARY',
     layers: [
       { id: 'mortar',        vol: 90 },
@@ -1377,7 +1288,7 @@ const scenarios = [
     label: 'CAS / Air Support',
     sub: 'Fast air overhead, ground troops advancing',
     icon: '✈️',
-    color: '#4a9eff',
+    color: '#2b4aa8',
     tag: 'MILITARY',
     layers: [
       { id: 'jets',          vol: 95 },
@@ -1425,7 +1336,7 @@ function buildScenarios() {
     const grid = sc.group === 'es' ? esGrid : milGrid;
     const layerPreviews = sc.layers.map(l => {
       const s = sounds.find(x => x.id === l.id);
-      return s ? `<span style="background:rgba(255,255,255,0.06);border-radius:4px;padding:2px 7px;font-size:0.65rem;letter-spacing:0.05em;">${s.icon} ${s.label}</span>` : '';
+      return s ? `<span style="background:rgba(13,27,76,0.06);border-radius:4px;padding:2px 7px;font-size:0.65rem;letter-spacing:0.05em;">${s.icon} ${s.label}</span>` : '';
     }).join('');
 
     const card = document.createElement('div');
@@ -1447,8 +1358,8 @@ function buildScenarios() {
         <span style="font-size:2rem;line-height:1;flex-shrink:0;">${sc.icon}</span>
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.05em;">${sc.label}</span>
-            <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;color:${sc.color};background:${sc.color}18;border:1px solid ${sc.color}44;border-radius:4px;padding:1px 7px;">${sc.tag}</span>
+            <span style="font-family:var(--font);font-weight:900;font-size:1.1rem;letter-spacing:0.05em;">${sc.label}</span>
+            <span style="font-size:0.7rem;font-weight:800;letter-spacing:0.08em;color:${sc.color};background:${sc.color}14;border:1px solid ${sc.color}44;border-radius:4px;padding:2px 7px;">${sc.tag}</span>
           </div>
           <div style="font-size:0.75rem;color:var(--muted);margin-bottom:10px;">${sc.sub}</div>
           <div style="display:flex;flex-wrap:wrap;gap:5px;">${layerPreviews}</div>
@@ -1488,7 +1399,7 @@ function buildIconPicker() {
     btn.textContent = ic;
     btn.dataset.icon = ic;
     btn.style.cssText = `
-      width:36px;height:36px;border-radius:8px;border:1px solid var(--border);
+      width:44px;height:44px;border-radius:8px;border:1px solid var(--border);
       background:var(--surface);font-size:1.1rem;cursor:pointer;
       transition:all 0.15s;display:flex;align-items:center;justify-content:center;
     `;
@@ -1498,8 +1409,8 @@ function buildIconPicker() {
         b.style.borderColor = 'var(--border)';
         b.style.background = 'var(--surface)';
       });
-      btn.style.borderColor = '#b48aff';
-      btn.style.background = '#b48aff22';
+      btn.style.borderColor = '#2446b8';
+      btn.style.background = '#2446b822';
     };
     picker.appendChild(btn);
   });
@@ -1517,22 +1428,22 @@ function buildBuilderSoundList() {
       display:flex;align-items:center;gap:10px;
       padding:8px 12px;border-radius:8px;
       border:1px solid var(--border);
-      background:rgba(255,255,255,0.02);
+      background:rgba(13,27,76,0.02);
       transition:border-color 0.2s;
     `;
     row.innerHTML = `
-      <input type="checkbox" id="bc-${sound.id}" style="width:16px;height:16px;accent-color:#b48aff;flex-shrink:0;cursor:pointer;"
+      <input type="checkbox" id="bc-${sound.id}" style="width:16px;height:16px;accent-color:#2446b8;flex-shrink:0;cursor:pointer;"
         onchange="toggleBuilderSound('${sound.id}', this.checked)">
       <span style="font-size:1.1rem;flex-shrink:0;">${sound.icon}</span>
       <div style="flex:1;min-width:0;">
-        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.04em;color:${color};">${sound.label}</div>
+        <div style="font-family:var(--font);font-weight:700;font-size:0.8rem;letter-spacing:0.04em;color:${color};">${sound.label}</div>
         <div style="font-size:0.62rem;color:var(--muted);">${sound.sub}</div>
       </div>
       <div id="bvol-wrap-${sound.id}" style="display:none;align-items:center;gap:6px;min-width:110px;">
         <input type="range" id="bvol-${sound.id}" min="0" max="100" value="80"
-          style="-webkit-appearance:none;width:70px;height:3px;background:#1e2329;border-radius:2px;outline:none;accent-color:${color};"
+          style="-webkit-appearance:none;width:70px;height:3px;background:#d9deea;border-radius:2px;outline:none;accent-color:${color};"
           oninput="updateBuilderVol('${sound.id}', this.value)">
-        <span id="bvol-val-${sound.id}" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.72rem;color:var(--muted);width:28px;text-align:right;">80%</span>
+        <span id="bvol-val-${sound.id}" style="font-family:var(--font);font-weight:700;font-size:0.72rem;color:var(--muted);width:28px;text-align:right;">80%</span>
       </div>
     `;
     list.appendChild(row);
@@ -1559,9 +1470,9 @@ function saveCustomScenario() {
   const name = document.getElementById('custom-name').value.trim();
   const msg = document.getElementById('builder-msg');
 
-  if (!name) { msg.style.color = '#ff6b35'; msg.textContent = '⚠ Please enter a scenario name.'; return; }
+  if (!name) { msg.style.color = '#b01816'; msg.textContent = '⚠ Please enter a scenario name.'; return; }
   const layers = Object.entries(builderSelected);
-  if (layers.length < 1) { msg.style.color = '#ff6b35'; msg.textContent = '⚠ Select at least one sound.'; return; }
+  if (layers.length < 1) { msg.style.color = '#b01816'; msg.textContent = '⚠ Select at least one sound.'; return; }
 
   const sc = {
     id: 'custom_' + Date.now(),
@@ -1575,7 +1486,7 @@ function saveCustomScenario() {
   saved.push(sc);
   localStorage.setItem('scenesounds_scenarios', JSON.stringify(saved));
 
-  msg.style.color = '#00c9a7';
+  msg.style.color = '#176330';
   msg.textContent = `✓ "${name}" saved!`;
   document.getElementById('custom-name').value = '';
 
@@ -1620,7 +1531,7 @@ function renderCustomScenarios() {
   saved.forEach(sc => {
     const layerPreviews = sc.layers.map(l => {
       const s = sounds.find(x => x.id === l.id);
-      return s ? `<span style="background:rgba(255,255,255,0.06);border-radius:4px;padding:2px 7px;font-size:0.65rem;letter-spacing:0.05em;">${s.icon} ${s.label}</span>` : '';
+      return s ? `<span style="background:rgba(13,27,76,0.06);border-radius:4px;padding:2px 7px;font-size:0.65rem;letter-spacing:0.05em;">${s.icon} ${s.label}</span>` : '';
     }).join('');
 
     const card = document.createElement('div');
@@ -1628,7 +1539,7 @@ function renderCustomScenarios() {
     card.style.cssText = `
       background:var(--surface);
       border:1px solid var(--border);
-      border-left:4px solid #b48aff;
+      border-left:4px solid #2446b8;
       border-radius:12px;padding:16px 18px;
       cursor:pointer;transition:all 0.2s;position:relative;
     `;
@@ -1637,19 +1548,19 @@ function renderCustomScenarios() {
         <span style="font-size:2rem;line-height:1;flex-shrink:0;">${sc.icon}</span>
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.05em;">${sc.name}</span>
-            <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;color:#b48aff;background:#b48aff18;border:1px solid #b48aff44;border-radius:4px;padding:1px 7px;">CUSTOM</span>
+            <span style="font-family:var(--font);font-weight:900;font-size:1.1rem;letter-spacing:0.05em;">${sc.name}</span>
+            <span style="font-family:var(--font);font-size:0.62rem;font-weight:700;letter-spacing:0.12em;color:#2446b8;background:#2446b818;border:1px solid #2446b844;border-radius:4px;padding:1px 7px;">CUSTOM</span>
           </div>
           <div style="font-size:0.7rem;color:var(--muted);margin-bottom:8px;">Saved ${sc.savedAt} · ${sc.layers.length} sounds</div>
           <div style="display:flex;flex-wrap:wrap;gap:5px;">${layerPreviews}</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
-          <div style="width:38px;height:38px;border-radius:50%;background:#b48aff22;border:2px solid #b48aff;display:flex;align-items:center;justify-content:center;font-size:1rem;">▶</div>
+          <div style="width:38px;height:38px;border-radius:50%;background:#2446b822;border:2px solid #2446b8;display:flex;align-items:center;justify-content:center;font-size:1rem;">▶</div>
           <button onclick="event.stopPropagation();deleteCustomScenario('${sc.id}')" style="
             background:none;border:1px solid var(--border);color:var(--muted);
             width:38px;height:28px;border-radius:6px;cursor:pointer;font-size:0.7rem;
             transition:all 0.2s;
-          " onmouseover="this.style.borderColor='#ff6b35';this.style.color='#ff6b35'"
+          " onmouseover="this.style.borderColor='#b01816';this.style.color='#b01816'"
              onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">🗑</button>
         </div>
       </div>
@@ -1670,7 +1581,7 @@ function renderCustomScenarios() {
         updateMixer();
       }, 80);
     };
-    card.onmouseenter = () => { card.style.borderColor = '#b48aff'; card.style.transform = 'translateY(-2px)'; };
+    card.onmouseenter = () => { card.style.borderColor = '#2446b8'; card.style.transform = 'translateY(-2px)'; };
     card.onmouseleave = () => { card.style.borderColor = 'var(--border)'; card.style.transform = ''; };
     grid.appendChild(card);
   });
@@ -1680,53 +1591,19 @@ buildIconPicker();
 buildBuilderSoundList();
 renderCustomScenarios();
 </script>
-<!-- Feedback bubble -->
-<div onclick="openFeedback()" style="
-  position:fixed;
-  bottom:24px;right:16px;
-  border-radius:100px;
-  background:var(--fire);
-  display:flex;align-items:center;justify-content:center;
-  gap:4px;
-  padding:7px 12px;
-  cursor:pointer;
-  z-index:500;
-  box-shadow:0 4px 16px rgba(255,107,53,0.35);
-  transition:all 0.2s;
-" onmouseover="this.style.transform='scale(1.05)';this.style.boxShadow='0 6px 22px rgba(255,107,53,0.55)'"
-   onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 16px rgba(255,107,53,0.35)'"
-   title="Share Feedback">
-  <span style="font-size:0.75rem;">💬</span>
-  <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#07090c;">Feedback</span>
-</div>
-
-<!-- Feedback tooltip removed -->
-
-<div style="
-  background:#07090c;
-  border-top:1px solid var(--border);
-  padding:16px 24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.68rem;
-  letter-spacing:0.08em;
-  color:var(--muted);
-  text-transform:uppercase;
-">
-  <span>SceneSounds.app &nbsp;·&nbsp; Sector 3 Group Ltd</span>
-  <div style="display:flex;gap:20px;align-items:center;">
-    <a href="/terms.html" style="color:var(--muted);text-decoration:none;" onmouseover="this.style.color='var(--fire)'" onmouseout="this.style.color='var(--muted)'">Terms</a>
-    <a href="/privacy.html" style="color:var(--muted);text-decoration:none;" onmouseover="this.style.color='var(--fire)'" onmouseout="this.style.color='var(--muted)'">Privacy</a>
-  </div>
-</div>
+<footer class="app-foot">
+  <span>SceneSounds · Digital Training Centre · Sector 3 Group Ltd</span>
+  <nav aria-label="Links">
+    <a href="https://digitaltrainingcentre.com/licence.html#contact" target="_blank" rel="noopener">Feedback and contact</a>
+    <a href="https://digitaltrainingcentre.com/simulated-patient.html" target="_blank" rel="noopener">Simulator</a>
+    <a href="https://scenesounds.com/terms.html" target="_blank" rel="noopener">Terms</a>
+    <a href="https://scenesounds.com/privacy.html" target="_blank" rel="noopener">Privacy</a>
+  </nav>
+</footer>
 
 <script>
 function openFeedback() {
-  window.open('https://www.cognitoforms.com/SceneSounds1/SceneSoundsFeedback', '_blank');
+  window.open('https://digitaltrainingcentre.com/licence.html#contact', '_blank');
 }
 
 // Pause / Resume all sounds
@@ -1746,8 +1623,8 @@ function pauseAll() {
     });
     isPaused = true;
     btn.textContent = '▶ Resume';
-    btn.style.borderColor = 'var(--fire)';
-    btn.style.color = 'var(--fire)';
+    btn.style.borderColor = 'var(--navy)';
+    btn.style.color = 'var(--navy)';
   } else {
     // Resume all
     Object.keys(activeNodes).forEach(id => {

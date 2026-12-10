@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="26" fill="#16203D"/>
+  <ellipse cx="55" cy="61" rx="40" ry="11.5" transform="rotate(-25 55 61)" fill="none" stroke="#5A6DA8" stroke-width="1.1"/>
+  <ellipse cx="55" cy="61" rx="30" ry="8" transform="rotate(-25 55 61)" fill="none" stroke="#5A6DA8" stroke-width="1.1"/>
+  <g transform="translate(21 26) scale(0.08245)">
+    <path d="M473 0 L128 598 H316 L473 327 L663 656 H505 L411 820 H946 Z" fill="#FFFFFF"/>
+    <path d="M184 657 H94 L0 820 H91 Z" fill="#B01816"/>
+    <path d="M321 658 H231 L138 820 H227 Z" fill="#2B4AA8"/>
+    <path d="M458 658 H368 L274 820 H364 Z" fill="#176330"/>
+  </g>
+  <!-- The planets travel slowly round their orbits. -->
+  <g transform="rotate(-25 55 61)">
+    <circle r="3.2" fill="#FFFFFF"><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M95,61 a40,11.5 0 1,1 -80,0 a40,11.5 0 1,1 80,0"/></circle>
+    <circle r="3.2" fill="#FFFFFF"><animateMotion dur="18s" begin="-9s" repeatCount="indefinite" path="M95,61 a40,11.5 0 1,1 -80,0 a40,11.5 0 1,1 80,0"/></circle>
+    <circle r="2.6" fill="#FFFFFF" opacity="0.7"><animateMotion dur="18s" begin="-5.2s" repeatCount="indefinite" path="M95,61 a40,11.5 0 1,1 -80,0 a40,11.5 0 1,1 80,0"/></circle>
+    <circle r="2.6" fill="#FFFFFF" opacity="0.7"><animateMotion dur="18s" begin="-13.4s" repeatCount="indefinite" path="M95,61 a40,11.5 0 1,1 -80,0 a40,11.5 0 1,1 80,0"/></circle>
+    <circle r="2.4" fill="#FFFFFF" opacity="0.5"><animateMotion dur="12s" begin="-1s" repeatCount="indefinite" path="M85,61 a30,8 0 1,1 -60,0 a30,8 0 1,1 60,0"/></circle>
+    <circle r="2.4" fill="#FFFFFF" opacity="0.5"><animateMotion dur="12s" begin="-7s" repeatCount="indefinite" path="M85,61 a30,8 0 1,1 -60,0 a30,8 0 1,1 60,0"/></circle>
+  </g>
+</svg>
