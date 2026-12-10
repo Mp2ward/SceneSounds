@@ -93,7 +93,7 @@
   }
   .hdr-contact:hover { border-color: var(--navy); }
   .status-bar {
-    flex: none;
+    flex: none; margin: 0 0 8px;
     font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
     color: var(--muted); white-space: nowrap;
   }
@@ -375,7 +375,6 @@
     .mix-btn { padding: 0 11px; font-size: 14px; }
   }
   @media (max-width: 400px) { .brand small { display: none; } }
-  @media (max-width: 350px) { .status-bar { display: none; } }
   @media (prefers-reduced-motion: reduce) { .pulse-ring, .mixer-wave span { animation: none !important; } }
 </style>
 <link rel="stylesheet" href="/assets/monitor-embed.css?v=5">
@@ -404,9 +403,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <img src="/assets/dtc-icon.svg" alt="" width="40" height="40">
       <span><small>Digital Training Centre</small><b>SceneSounds</b></span>
     </a>
-    <div class="status-bar" id="statusBar" role="status">
-      <span class="dot"></span>STANDBY
-    </div>
     <a class="hdr-contact" href="https://digitaltrainingcentre.com/licence.html#contact" target="_blank" rel="noopener">Contact</a>
   </div>
   <a class="sim-banner" href="https://digitaltrainingcentre.com/simulated-patient.html" target="_blank" rel="noopener">Part of the Digital Training Centre Simulator: <b>see more</b></a>
@@ -457,6 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <p class="intro-line"><b>Free soundboard, no sign-up.</b> Tap a sound to start it and tap again to stop. Play as many together as you need.</p>
   <div>
+    <div class="status-bar playing" role="status" hidden></div>
     <div class="volume-bar">
       <label class="vol-label" for="masterVol">Volume</label>
       <input type="range" id="masterVol" class="master-vol-slider" min="0" max="100" value="80" oninput="setVolume(this.value)">
@@ -509,6 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <div class="grid-section" id="tab-military">
   <div>
+    <div class="status-bar playing" role="status" hidden></div>
     <div class="volume-bar">
       <span class="vol-label">Volume</span>
       <input type="range" class="master-vol-slider" min="0" max="100" value="80" oninput="setVolume(this.value)" aria-label="Master volume">
@@ -985,17 +983,15 @@ function updateMixer() {
   const ids = Object.keys(activeNodes);
   const count = ids.length;
   const btn = document.getElementById('mixerBtn');
-  const statusBar = document.getElementById('statusBar');
+  const statusBars = document.querySelectorAll('.status-bar');
 
   if (count === 0) {
     btn.style.display = 'none';
     if (mixerOpen) { mixerOpen = false; document.getElementById('mixerPanel').style.maxHeight = '0'; }
-    statusBar.className = 'status-bar';
-    statusBar.innerHTML = '<span class="dot"></span>STANDBY';
+    statusBars.forEach(b => { b.hidden = true; b.innerHTML = ''; });
   } else {
     btn.style.display = 'block';
-    statusBar.className = 'status-bar playing';
-    statusBar.innerHTML = `<span class="dot"></span>${count} PLAYING`;
+    statusBars.forEach(b => { b.hidden = false; b.innerHTML = `<span class="dot"></span>${count} PLAYING`; });
     document.getElementById('mixerCount').textContent = `${count} sound${count !== 1 ? 's' : ''} looping`;
   }
 
